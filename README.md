@@ -2,8 +2,6 @@
 
 A clean and modern Expense Tracker built using **React + LocalStorage**, allowing users to add, categorize, delete, and visualize expenses using a Pie Chart.
 
-### 🌐 Live Demo  
-🔗 https://your-netlify-link.netlify.app/
 
 ---
 
