@@ -1,38 +1,183 @@
-.App {
-  text-align: center;
+/* ---------------- GLOBAL RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* ---------------- PAGE BACKGROUND ---------------- */
+body {
   min-height: 100vh;
+  background: linear-gradient(135deg, #243b55, #141e30); /* deep blue gradient */
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: flex-start;
+  padding: 45px 0;
+}
+
+/* ---------------- MAIN CARD ---------------- */
+.container {
+  width: 94%;
+  max-width: 1250px;     /* wider */
+  background: #ffffff;
+  padding: 60px 70px;     /* more space */
+  border-radius: 26px;
+  box-shadow: 0px 20px 55px rgba(0, 0, 0, 0.32);
+  min-height: 90vh;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+/* 🌙 MIDNIGHT BLUE GLASS DARK MODE */
+.container.dark {
+  background: rgba(19, 39, 67, 0.78) !important; /* premium navy blue */
+  color: white;
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ---------------- HEADING ---------------- */
+h1 {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 38px;
+  letter-spacing: 1px;
+}
+
+/* ---------------- DARK MODE BUTTON ---------------- */
+.theme-toggle {
+  position: absolute;
+  top: 30px;
+  right: 38px;
+  padding: 14px 26px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+}
+
+/* Light Mode Toggle Color */
+.container .theme-toggle {
+  background: #0f5c5c;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Dark Mode Toggle Color */
+.container.dark .theme-toggle {
+  background: #e7f3ff;
+  color: #0f5c5c;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ---------------- FORM ---------------- */
+.form {
+  background: #f7f8ff;
+  padding: 30px;
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+  border: 2px solid #e0e5ec;
+}
+
+/* form dark mode */
+.container.dark .form {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Inputs & dropdown */
+.form input,
+.form select {
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px solid #c8d1dc;
+  font-size: 16px;
+}
+
+.form input:focus,
+.form select:focus {
+  border-color: #0f5c5c;
+  transform: scale(1.03);
+}
+
+/* Add button */
+.form button {
+  background: #0f5c5c;
+  color: white;
+  border-radius: 12px;
+  border: none;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #093737;
+}
+
+/* ---------------- TOTAL ---------------- */
+h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+/* ---------------- PIE CHART ---------------- */
+.chart-box {
+  width: 45%;
+  margin: 0 auto 40px;
+}
+
+/* ---------------- EXPENSE CARD GRID ---------------- */
+.expense-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* ---------------- EXPENSE CARD ---------------- */
+.expense-card {
+  padding: 22px;
+  background: white;
+  border-radius: 16px;
+  border-left: 6px solid #0f5c5c; /* teal accent */
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.expense-card:hover {
+  transform: translateY(-7px);
+}
+
+/* dark mode expense cards */
+.container.dark .expense-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-left-color: #4ECDC4;  /* teal accent */
+  color: white;
+}
+
+/* delete button */
+.expense-card button {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: #ff4747;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.expense-card button:hover {
+  background: #c40000;
 }
